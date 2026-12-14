@@ -1,0 +1,114 @@
+/* =========================================================
+   PAIRCODE 3D POPPING SIDEBAR DOCK
+   ========================================================= */
+
+.pc-sidebar-shell {
+  display: flex;
+  height: 100%;
+  padding: 10px 0 10px 10px;
+  background: radial-gradient(ellipse at 50% 45%, #2b1d6e 0%, #191347 55%, #120f33 100%);
+  box-sizing: border-box;
+  flex-shrink: 0;
+  z-index: 30;
+}
+
+.pc-sidebar-dock {
+  width: 56px;
+  height: 100%;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.13) 0%, rgba(139, 92, 246, 0.10) 45%, rgba(18, 15, 51, 0.85) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(185, 166, 255, 0.36);
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0;
+  gap: 12px;
+  box-shadow:
+    6px 12px 30px rgba(8, 4, 24, 0.65),
+    0 0 26px rgba(139, 92, 246, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 1px 0 0 rgba(255, 255, 255, 0.16),
+    inset 0 -2px 6px rgba(10, 6, 30, 0.5);
+  transform: translateZ(0);
+}
+
+.pc-nav-btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02));
+  color: #bdb8da;
+  border: 1px solid rgba(185, 166, 255, 0.22);
+  border-radius: 12px;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.2s cubic-bezier(0.2, 1.4, 0.4, 1), box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  box-shadow:
+    0 5px 12px rgba(8, 4, 24, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -2px 4px rgba(10, 6, 30, 0.35);
+}
+
+.pc-nav-btn:hover {
+  transform: translateY(-3px) scale(1.07);
+  color: #ffffff;
+  border-color: rgba(167, 139, 250, 0.65);
+  background: linear-gradient(145deg, rgba(167, 139, 250, 0.28), rgba(99, 102, 241, 0.14));
+  box-shadow:
+    0 10px 22px rgba(139, 92, 246, 0.45),
+    0 0 14px rgba(103, 232, 249, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.pc-nav-btn:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.pc-nav-btn-active {
+  color: #ffffff;
+  border-color: rgba(240, 171, 252, 0.55);
+  background: linear-gradient(135deg, #6366f1 0%, #a855f7 55%, #ec4899 100%);
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 22px rgba(168, 85, 247, 0.55),
+    0 0 16px rgba(103, 232, 249, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -2px 4px rgba(45, 16, 85, 0.4);
+}
+
+.pc-nav-btn-active:hover {
+  transform: translateY(-4px) scale(1.07);
+  box-shadow:
+    0 12px 26px rgba(168, 85, 247, 0.7),
+    0 0 20px rgba(103, 232, 249, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.pc-nav-indicator {
+  position: absolute;
+  left: -8px;
+  width: 4px;
+  height: 20px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #67e8f9, #f0abfc);
+  box-shadow: 0 0 10px rgba(103, 232, 249, 0.85);
+}
+
+.pc-nav-exit {
+  margin-bottom: 4px;
+  color: #9e96c8;
+}
+
+.pc-nav-exit:hover {
+  color: #fbcfe8;
+  border-color: rgba(244, 114, 182, 0.65);
+  background: linear-gradient(145deg, rgba(236, 72, 153, 0.32), rgba(168, 85, 247, 0.16));
+  box-shadow:
+    0 8px 20px rgba(236, 72, 153, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+

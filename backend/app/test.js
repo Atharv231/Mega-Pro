@@ -1,6 +1,2 @@
-// New f
-consnole.log("Hlelk/")
-
-
-kjb
-jkbkjbkk
+function multiply(x,y) {
+                

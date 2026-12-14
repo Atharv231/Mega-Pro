@@ -6,7 +6,6 @@ import RoomForm from "./demos/RoomLanding";
 import Sidebar from "./components/Sidebar";
 import SearchPage from "./pages/SearchPage";
 import Chatbox from "./pages/Chat-box";
-import Landing from "./home/mainpage/Landing";
 import "./App.css";
 
 function AppLayout() {
@@ -26,10 +25,8 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* Public */}
-        <Route path="/" element={<Landing />} />
+        <Route path="/" element={<RoomForm />} />
         <Route path="/create" element={<RoomForm />} />
-        {/* <Route path="/create" element={<RoomForm />} /> ✅ ADD THIS */}
         {/* App layout */}
         <Route path="/editor/:roomId" element={<AppLayout />}>
           <Route index element={<Workspace />} />

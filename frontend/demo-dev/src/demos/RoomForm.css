@@ -1,386 +1,484 @@
-:root {
-  --bg-deep: #050505;
-  --bg-panel: #0a0a0a;
-  --bg-input: #121212;
-  --accent: #6366f1;
-  --accent-soft: rgba(99, 102, 241, 0.1);
-  --border: #1f1f1f;
-  --text-main: #ffffff;
-  --text-dim: #999999;
-}
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Caveat:wght@700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&family=Manrope:wght@400;500;600;700&family=Sora:wght@600&family=Syne:wght@800&display=swap');
 
-body {
-  color: #ffffff;
-  overflow-x: hidden;
-  margin: 0;
+.paircode-root {
+  color-scheme: dark;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  font-family: Manrope, system-ui, sans-serif;
+  color: #fff;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
   overflow: hidden;
+  background: #120f33;
 }
 
-/* ================== LAYOUT ================== */
-
-.laptop-wrapper {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  min-height: 100vh;
-  width: 100%; /* FIXED: removed 100vw to prevent shifting */
-  background: var(--bg-deep);
-  font-family: "Inter", sans-serif;
-  transition: 0.3s ease;
-
-  /* NEW – layout stability */
-  max-width: 1800px;
-  margin: 0 auto;
+.paircode-root *,
+.paircode-root *::before,
+.paircode-root *::after {
+  box-sizing: border-box;
 }
 
-/* ================== HERO SECTION ================== */
+.paircode-root #bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at 50% 45%, #342280 0, #1d1752 40%, #120f33 80%);
+  pointer-events: none;
+  z-index: 0;
+}
 
-.hero-section {
-  padding: clamp(60px, 8vw, 150px); /* responsive padding */
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  border-right: 1px solid var(--border);
+.paircode-root #wrap {
   position: relative;
-
-  background-image: radial-gradient(var(--border) 1px, transparent 1px);
-  background-size: 40px 40px;
+  height: 698px;
+  z-index: 1;
 }
 
-/* CONTENT WIDTH CONTROL */
-.hero-content {
-  max-width: 510px;
+.paircode-root #s {
+  position: absolute;
+  width: 1440px;
+  height: 698px;
+  transform-origin: 0 0;
 }
 
-.badge {
-  display: inline-block;
-  background: var(--accent-soft);
-  color: var(--accent);
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  margin-bottom: 20px;
-  border: 1px solid var(--accent);
-  transition: 0.2s ease;
-}
-
-.badge:hover {
-  transform: translateY(-2px);
-}
-
-.logo2 {
-  font-size: 4rem;
-  font-family: "Waiting Summer", sans-serif;
-  margin-bottom: 10px;
-  margin-top: 1px;
+.paircode-root svg {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  font-weight: 800;
-  letter-spacing: 1px;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
 }
 
-.logo2 span {
-  background: linear-gradient(90deg, #22d3ee, #a78bfa);
-  -webkit-background-clip: text;
-  color: transparent;
+.paircode-root .a {
+  position: absolute;
 }
 
-.hero-title {
-  font-size: clamp(2.2rem, 4vw, 3rem); /* responsive */
-  line-height: 1.1;
-  font-family: "Agbalumo", sans-serif;
-  margin-bottom: 20px;
-  margin-top: 20px;
-  color: var(--text-main);
+.paircode-root .g {
+  background: linear-gradient(135deg, #ffffff1a, #ffffff08);
+  border: 1px solid #b9a6ff40;
 }
 
-.hero-desc {
-  color: var(--text-dim);
-  font-size: 1.1rem;
-  font-family: "Hedvig Letters Sans", sans-serif;
-  max-width: 500px;
-  margin-bottom: 40px;
-  text-align: center;
-  line-height: 1.6;
+.paircode-root .pill {
+  display: inline-block;
+  border-radius: 30px;
+  padding: 6px 10px;
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.2;
+  font-weight: 500;
+  font-family: Sora, Manrope, sans-serif;
+  backdrop-filter: none;
 }
 
-/* ================== FEATURES ================== */
-
-.feature-grid {
-  display: grid;
-  gap: 24px;
-  margin-bottom: 60px;
-}
-
-.feat-item {
-  display: flex;
-  gap: 15px;
-  align-items: flex-start;
-  transition: 0.2s ease;
-}
-
-.feat-item:hover {
-  transform: translateX(4px);
-}
-
-.feat-icon {
-  background: var(--bg-input);
-  padding: 10px;
+.paircode-root .btn {
+  border: 0;
+  color: #fff;
+  font: 600 13px Sora, Manrope, sans-serif;
   border-radius: 8px;
-  border: 1px solid var(--border);
-  transition: 0.2s ease;
-}
-
-.feat-item strong {
-  color: var(--text-main);
-  font-size: 0.95rem;
-}
-
-.feat-item p {
-  color: var(--text-dim);
-  font-size: 0.85rem;
-  margin-top: 4px;
-  line-height: 1.4;
-}
-
-/* ================== TESTIMONIAL ================== */
-
-.testimonial-box {
-  background: rgba(255, 255, 255, 0.02);
-  border-left: 2px solid var(--accent);
-  padding: 20px;
-  max-width: 450px;
-  border-radius: 8px;
-  transition: 0.3s ease;
-}
-
-.testimonial-box:hover {
-  transform: translateY(-4px);
-}
-
-.testimonial-box p {
-  font-style: italic;
-  color: var(--text-dim);
-  font-size: 0.9rem;
-  line-height: 1.5;
-}
-
-.user-info {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 15px;
-  font-size: 0.8rem;
-  color: var(--text-main);
-}
-
-.avatar {
-  width: 24px;
-  height: 24px;
-  background: #333;
-  border-radius: 50%;
-  transition: 0.3s ease;
-}
-
-/* ================== FORM SECTION ================== */
-
-.form-section {
-  background: var(--bg-panel);
-  display: flex;
+  cursor: pointer;
+  background: linear-gradient(90deg, #6366f1, #a855f7, #ec4899);
+  box-shadow: 0 0 20px #a855f780;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 100vh; /* FIXED */
-  padding: clamp(20px, 4vw, 40px);
+  padding: 0 14px;
 }
 
-.auth-card {
-  width: 100%;
-  background: rgb(0, 0, 0);
-  z-index: 1;
-  max-width: 450px;
-  border: 1px solid rgb(243, 243, 243);
-  border-radius: 20px;
-  padding: 30px;
-  transition: 0.3s ease;
-
-  /* layout stability */
-  box-sizing: border-box;
-}
-
-.auth-card:hover {
-  transform: translateY(-6px);
-}
-
-/* ================== FORM TEXT ================== */
-
-.form-heading {
-  font-size: clamp(2rem, 3vw, 3rem);
-  font-family: "Agbalumo", sans-serif;
-  margin-bottom: 8px;
-}
-
-.form-subtext {
-  color: var(--text-dim);
-  font-size: 0.9rem;
-  margin-bottom: 13px;
-}
-
-.divider {
-  display: flex;
-  align-items: center;
-  text-align: center;
-  margin: 20px 0;
-  color: #333;
-}
-
-.divider::before,
-.divider::after {
-  content: "";
-  flex: 1;
-  border-bottom: 1px solid var(--border);
-}
-
-.divider span {
-  padding: 0 10px;
-  font-size: 0.7rem;
-  font-weight: 700;
-}
-
-/* ================== BUTTONS ================== */
-
-.btn-primary {
-  width: 100%;
-  padding: 15px;
-  background: var(--accent);
-  border: none;
-  font-size: 1rem;
-  border-radius: 8px;
-  color: white;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.2s ease;
-}
-
-.btn-primary:hover {
-  filter: brightness(1.2);
-  transform: translateY(-3px);
-}
-
-.btn-outline {
-  width: 100%;
-  padding: 15px;
-  font-size: 1rem;
-  background: transparent;
-  border: 1px solid rgb(81, 80, 80);
-  color: var(--text-main);
-  border-radius: 8px;
-  cursor: pointer;
-  margin-bottom: 33px;
-  transition: 0.2s ease;
-}
-
-.btn-outline:hover {
-  border: 1px solid wheat;
-  filter: brightness(1.2);
-  transform: translateY(-3px);
-}
-
-input {
-  width: 100%;
-  padding: 12px;
-  background: var(--bg-input);
-  border: 1px solid var(--border);
-  color: white;
-  border-radius: 8px;
-  margin-top: 5px;
-  transition: 0.2s ease;
-  box-sizing: border-box;
-}
-
-input:focus {
-  outline: none;
-  transform: scale(1.01);
-}
-
-.field {
-  margin-bottom: 10px;
-  margin-top: 1px;
-}
-
-.row {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-
-.err-toast {
-  color: #ff5555;
-  font-size: 0.8rem;
-  margin-top: 15px;
-  text-align: center;
-}
-
-.back-btn {
-  width: 60%;
-  padding: 15px;
-  font-size: 0.9rem;
-  background: rgba(48, 4, 206, 0.744);
-  border: 1px solid rgb(8, 135, 255);
-  color: var(--text-main);
-  border-radius: 8px;
-  cursor: pointer;
-  gap: 10px;
-  margin-bottom: 10px;
-  transition: 0.2s ease;
-}
-
-.back-btn:hover {
-  filter: brightness(1.2);
+.paircode-root .btn:hover {
   transform: translateY(-2px);
+  box-shadow: 0 0 30px #a78bfa;
 }
 
-.gen-link {
-  width: 30%;
-  padding: 11px;
-  font-size: 0.9rem;
-  background: rgba(48, 4, 206, 0.744);
-  border: 1px solid rgb(8, 135, 255);
-  color: var(--text-main);
-  border-radius: 8px;
-  cursor: pointer;
-  gap: 10px;
-  margin-bottom: 10px;
-  margin-top: 14px;
-  transition: 0.2s ease;
+.paircode-root .btn:focus-visible,
+.paircode-root a:focus-visible,
+.paircode-root input:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.paircode-root .btn-outline {
+  background: #ffffff1f;
+  border: 1px solid #cfc2ff;
+  box-shadow: none;
+}
+
+.paircode-root .btn-outline:hover {
+  background: #ffffff2e;
+  box-shadow: 0 0 22px #a78bfa66;
+}
+
+.paircode-root .logo {
+  font-family: Syne, 'Bricolage Grotesque', Manrope, sans-serif;
+  font-size: 23px;
+  font-weight: 800;
   white-space: nowrap;
 }
 
-.main-btn {
-  background-color: #080a7b;
+.paircode-root h1,
+.paircode-root h2,
+.paircode-root p {
+  font-family: 'Bricolage Grotesque', Manrope, sans-serif;
+  margin: 0;
+}
+
+.paircode-root p {
+  font-family: Manrope, system-ui, sans-serif;
+}
+
+.paircode-root h1 {
+  font-size: 44px;
+  line-height: 45px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.paircode-root h1 span {
+  display: block;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 53px;
+  line-height: 54px;
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+  padding-right: 6px;
+  background: linear-gradient(90deg, #c4b5fd, #f0abfc 50%, #67e8f9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.paircode-root h2 {
+  font-family: Sora, 'Bricolage Grotesque', Manrope, sans-serif;
+  font-weight: 700;
+}
+
+.paircode-root .f {
+  left: 172px;
+  width: 326px;
+  height: 70px;
+  border-radius: 10px;
+  padding: 15px 16px 0 66px;
+  box-shadow: 0 -1px 10px -2px #a78bfa;
+  animation: fl 6s ease-in-out infinite;
+}
+
+.paircode-root .f.f-2 {
+  animation-delay: -2s;
+}
+
+.paircode-root .f.f-3 {
+  animation-delay: -4s;
+}
+
+.paircode-root .f i {
+  position: absolute;
+  left: 15px;
+  top: 15px;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font: 600 16px Manrope, sans-serif;
+  font-style: normal;
+  animation: bob 3s ease-in-out infinite;
+}
+
+.paircode-root .f b {
+  font-family: Sora, Manrope, sans-serif;
+  font-size: 14.5px;
+  line-height: 1.25;
+  font-weight: 600;
+  color: #ffffff;
+  display: block;
+  margin-bottom: 3px;
+}
+
+.paircode-root .f small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.35;
+  color: #cbc6ea;
+  white-space: nowrap;
+}
+
+.paircode-root .av {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  margin-right: -6px;
+  border: 1.5px solid #ddd;
+  vertical-align: middle;
+  background: radial-gradient(circle at 50% 38%, #e8b394 27%, #0000 29%),
+    radial-gradient(circle at 50% 100%, #8b5cf6 40%, #0000 42%),
+    #3b2a35;
+  animation: bob 3s ease-in-out infinite;
+}
+
+.paircode-root .card {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: top 0.25s ease, left 0.25s ease, width 0.25s ease;
+}
+
+.paircode-root .card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  box-shadow: 0 0 55px #a855f766;
+  pointer-events: none;
+  animation: pu 4s ease-in-out infinite;
+}
+
+/* Form fields inside card (preserved form functionality) */
+.paircode-root .room-card-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.paircode-root .room-back-btn {
+  padding: 4px 0;
+  background: none;
+  border: none;
+  color: #67e8f9;
+  font-family: Sora, Manrope, sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.paircode-root .room-back-btn:hover {
+  color: #a5f3fc;
+  transform: translateX(-2px);
+}
+
+.paircode-root .room-field {
+  margin-bottom: 12px;
+}
+
+.paircode-root .room-field label {
+  display: block;
+  margin-bottom: 5px;
+  font-family: Sora, Manrope, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: #d3cdec;
+  letter-spacing: 0.2px;
+}
+
+.paircode-root .room-field input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(185, 166, 255, 0.35);
+  background: rgba(13, 10, 40, 0.72);
+  color: #fff;
+  font-family: Manrope, sans-serif;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.paircode-root .room-field input::placeholder {
+  color: #9e96c8;
+}
+
+.paircode-root .room-field input:focus {
+  border-color: #67e8f9;
+  background: rgba(13, 10, 40, 0.9);
+  box-shadow: 0 0 0 2px rgba(103, 232, 249, 0.22);
+}
+
+.paircode-root .room-row-input {
+  display: flex;
+  gap: 8px;
+}
+
+.paircode-root .room-row-input input {
+  flex: 1;
+  min-width: 0;
+}
+
+.paircode-root .room-gen-btn {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(207, 194, 255, 0.45);
+  background: rgba(255, 255, 255, 0.12);
+  color: #67e8f9;
+  font-family: Sora, Manrope, sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.paircode-root .room-gen-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #67e8f9;
+}
+
+.paircode-root .room-err-toast {
   margin-top: 10px;
+  padding: 8px 11px;
+  border: 1px solid rgba(244, 114, 182, 0.55);
+  background: rgba(236, 72, 153, 0.18);
+  color: #fbcfe8;
+  font-size: 11.5px;
+  border-radius: 8px;
+  line-height: 1.35;
 }
 
-/* ================== RESPONSIVE ================== */
-
-@media (max-width: 1100px) {
-  .hero-section {
-    padding: 80px;
-  }
-
-  .hero-title {
-    font-size: 2.5rem;
+/* SVG & Keyframe Animations */
+@keyframes sh {
+  to {
+    background-position: 200%;
   }
 }
 
-@media (max-width: 900px) {
-  .laptop-wrapper {
-    grid-template-columns: 1fr;
+@keyframes fl {
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+.paircode-root .fl {
+  animation: fl 5s ease-in-out infinite;
+}
+
+.paircode-root .flow {
+  stroke-dasharray: 5 17;
+  animation: d 1s linear infinite;
+}
+
+@keyframes d {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+
+.paircode-root .code {
+  stroke-dasharray: 70;
+}
+
+@keyframes ty {
+  0% {
+    stroke-dashoffset: 70;
+  }
+  55%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.paircode-root .pulse {
+  animation: pu 2.2s ease-in-out infinite;
+}
+
+@keyframes pu {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes bob {
+  50% {
+    translate: 0 -3px;
+    rotate: 5deg;
+  }
+}
+
+.paircode-root #art text[font-size="9"] {
+  font-family: Caveat, cursive;
+  font-size: 14px;
+}
+
+@media (max-width: 800px) {
+  .paircode-root {
+    position: relative;
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
   }
 
-  .hero-section {
+  .paircode-root #wrap {
+    height: auto !important;
+  }
+
+  .paircode-root #s {
+    position: static;
+    width: auto;
+    height: auto;
+    transform: none !important;
+    top: 0 !important;
+    left: 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .paircode-root .a {
+    position: static !important;
+    width: auto !important;
+    left: 0 !important;
+    top: 0 !important;
+  }
+
+  .paircode-root .arcs {
     display: none;
   }
 
-  .form-section {
-    padding: 20px;
+  .paircode-root .f {
+    position: relative !important;
+    height: auto;
+    padding-bottom: 14px;
+    width: auto;
+  }
+
+  .paircode-root .f small {
+    white-space: normal;
+  }
+
+  .paircode-root #art {
+    position: static;
+    height: auto;
+    aspect-ratio: 51 / 58;
+    order: 1;
+  }
+
+  .paircode-root .card {
+    order: 2;
+    height: auto !important;
+  }
+
+  .paircode-root h1 {
+    font-size: 36px;
+    line-height: 40px;
+  }
+
+  .paircode-root h1 span {
+    font-size: 40px;
+    line-height: 44px;
+    white-space: normal;
   }
 }

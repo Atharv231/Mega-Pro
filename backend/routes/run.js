@@ -18,14 +18,22 @@ router.post("/", (req, res) => {
     return res.status(403).json({ error: "Invalid path" });
   }
 
-  let cmd = "";
+  const ext = path.extname(filename).toLowerCase();
+  const dockerRunners = {
+    ".js": `docker run --rm -v "${BASE_DIR}":/app -w /app node:20 node "${filename}"`,
+    ".mjs": `docker run --rm -v "${BASE_DIR}":/app -w /app node:20 node "${filename}"`,
+    ".py": `docker run --rm -v "${BASE_DIR}":/app -w /app python:3.12 python "${filename}"`,
+    ".sh": `docker run --rm -v "${BASE_DIR}":/app -w /app bash:5 bash "${filename}"`,
+    ".go": `docker run --rm -v "${BASE_DIR}":/app -w /app golang:1.22 go run "${filename}"`,
+    ".rb": `docker run --rm -v "${BASE_DIR}":/app -w /app ruby:3.3 ruby "${filename}"`,
+    ".php": `docker run --rm -v "${BASE_DIR}":/app -w /app php:8.3-cli php "${filename}"`,
+    ".lua": `docker run --rm -v "${BASE_DIR}":/app -w /app nickblah/lua:5.4 lua "${filename}"`,
+    ".pl": `docker run --rm -v "${BASE_DIR}":/app -w /app perl:5.38 perl "${filename}"`,
+  };
 
-  if (filename.endsWith(".js")) {
-    cmd = `docker run --rm -v ${BASE_DIR}:/app -w /app node:20 node ${filename}`;
-  } else if (filename.endsWith(".py")) {
-    cmd = `docker run --rm -v ${BASE_DIR}:/app -w /app python:3.12 python ${filename}`;
-  } else {
-    return res.status(400).json({ error: "Unsupported file type" });
+  const cmd = dockerRunners[ext];
+  if (!cmd) {
+    return res.status(400).json({ error: `Unsupported file type: ${ext}` });
   }
 
   exec(cmd, (err, stdout, stderr) => {

@@ -1,2 +1,3 @@
-bjbjb
-knk     kkkknknkkbjhbjhjhbjhbjh
+function multiply(x, y) {
+    
+}

@@ -1,4 +1,4 @@
-// setupTerminal.js
+// sockets/terminalSocket.js
 // ================== IMPORTS ==================
 import pty from "node-pty";
 import path from "path";
@@ -8,40 +8,60 @@ import { createNodeContainer } from "../services/dockerService.js";
 // ================== MAIN FUNCTION ==================
 export default function setupTerminal(io) {
   io.on("connection", async (socket) => {
-    // 🟢 EXISTING: create & start container
-    const container = await createNodeContainer();
-    await container.start();
+
+    // ─────────────────────────────────────────────────
+    // Try to start Docker container (graceful fallback)
+    // ─────────────────────────────────────────────────
+    let container = null;
+    let dockerAvailable = false;
+
+    try {
+      container = await createNodeContainer();
+      await container.start();
+      dockerAvailable = true;
+    } catch (err) {
+      console.warn("⚠️  Docker not available — terminal will run in fallback mode:", err.message);
+      socket.emit("terminal:data", {
+        tabId: "main",
+        data: "\r\n\x1b[33m⚠️  Docker is not running. Start Docker Desktop to enable the terminal.\x1b[0m\r\n",
+      });
+    }
 
     // 🟢 EXISTING: store terminals
     const terminals = new Map();
 
     // =================================================
-    // 🆕 PHASE 6 — Language Runner Map (NEW)
+    // 🆕 PHASE 6 — Language Runner Map (15+ Languages)
     // =================================================
     const languageRunners = {
-      ".js": (f) => `node ${f}`,
-      ".ts": (f) => `ts-node ${f}`,
-      ".py": (f) => `python ${f}`,
-      ".sh": (f) => `bash ${f}`,
-      ".c": (f) => `gcc ${f} && ./a.out`,
-      ".cpp": (f) => `g++ ${f} && ./a.out`,
-      ".go": (f) => `go run ${f}`,
-      ".rb": (f) => `ruby ${f}`,
-      ".php": (f) => `php ${f}`,
-      ".rs": (f) => `rustc ${f} && ./${path.basename(f, ".rs")}`,
+      ".js": (f) => `node "${f}"`,
+      ".mjs": (f) => `node "${f}"`,
+      ".cjs": (f) => `node "${f}"`,
+      ".ts": (f) => `ts-node "${f}"`,
+      ".py": (f) => `python3 "${f}" 2>/dev/null || python "${f}"`,
+      ".sh": (f) => `bash "${f}"`,
+      ".c": (f) => `gcc -O2 "${f}" -o /tmp/a.out && /tmp/a.out`,
+      ".cpp": (f) => `g++ -O2 "${f}" -o /tmp/a.out && /tmp/a.out`,
+      ".go": (f) => `go run "${f}"`,
+      ".rb": (f) => `ruby "${f}"`,
+      ".php": (f) => `php "${f}"`,
+      ".rs": (f) => `rustc -O "${f}" -o /tmp/rs_out && /tmp/rs_out`,
       ".java": (f) => {
         const cls = path.basename(f, ".java");
-        return `javac ${f} && java ${cls}`;
+        return `javac -d /tmp "${f}" && java -cp /tmp ${cls}`;
       },
+      ".lua": (f) => `lua "${f}"`,
+      ".pl": (f) => `perl "${f}"`,
+      ".kt": (f) => `kotlinc "${f}" -include-runtime -d /tmp/app.jar && java -jar /tmp/app.jar`,
+      ".dart": (f) => `dart run "${f}"`,
     };
 
     // =================================================
-    // 🆕 PHASE 5.2 — Parse runtime errors (UNCHANGED)
+    // 🆕 PHASE 5.2 — Parse runtime errors
     // =================================================
     function parseRuntimeError(output) {
       const match = output.match(/:(\d+):(\d+)/);
       if (!match) return null;
-
       return {
         line: Number(match[1]),
         column: Number(match[2]),
@@ -53,22 +73,33 @@ export default function setupTerminal(io) {
     // 🟢 EXISTING: create terminal per tab
     // =================================================
     function createTerminal(tabId) {
+      if (!dockerAvailable || !container) return null;
       if (terminals.has(tabId)) return terminals.get(tabId);
 
-      const term = pty.spawn("docker", ["exec", "-it", container.id, "bash"], {
-        name: "xterm-color",
-        cols: 80,
-        rows: 24,
-        env: process.env,
-      });
+      let term;
+      try {
+        term = pty.spawn(
+          "C:\\Users\\Atharva\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe",
+          ["exec", "-it", container.id, "bash"],
+          {
+            name: "xterm-color",
+            cols: 80,
+            rows: 24,
+            env: process.env,
+          }
+        );
+      } catch (err) {
+        console.warn("PTY spawn failed:", err.message);
+        socket.emit("terminal:data", {
+          tabId,
+          data: `\r\n\x1b[31m❌ Terminal spawn failed: ${err.message}\x1b[0m\r\n`,
+        });
+        return null;
+      }
 
       term.on("data", (data) => {
         const text = data.toString();
-
-        socket.emit("terminal:data", {
-          tabId,
-          data: text,
-        });
+        socket.emit("terminal:data", { tabId, data: text });
 
         const error = parseRuntimeError(text);
         if (error) {
@@ -80,7 +111,7 @@ export default function setupTerminal(io) {
       return term;
     }
 
-    // 🟢 EXISTING
+    // 🟢 EXISTING — init main terminal
     createTerminal("main");
 
     socket.on("terminal:init", (tabId) => {
@@ -101,6 +132,8 @@ export default function setupTerminal(io) {
         const safePath = path.resolve("app", filename);
         if (!safePath.startsWith(safeBase)) return;
 
+        // Ensure parent dirs exist (supports nested paths like utils/helper.js)
+        fs.mkdirSync(path.dirname(safePath), { recursive: true });
         fs.writeFileSync(safePath, content);
 
         socket.emit("terminal:data", {
@@ -115,7 +148,7 @@ export default function setupTerminal(io) {
       }
     });
 
-    // ================== RUN FILE (UPGRADED) ==================
+    // ================== RUN FILE ==================
     socket.on("run:file", ({ tabId, name }) => {
       const term = terminals.get(tabId);
       if (!term || !name) return;
@@ -130,7 +163,6 @@ export default function setupTerminal(io) {
         return;
       }
 
-      term.write(`▶ Running ${name}\n`);
       term.write(`${runner(name)}\n`);
     });
 
@@ -138,7 +170,6 @@ export default function setupTerminal(io) {
     socket.on("run:stop", ({ tabId }) => {
       const term = terminals.get(tabId);
       if (!term) return;
-
       term.write("\x03");
       socket.emit("terminal:data", {
         tabId,
@@ -148,10 +179,12 @@ export default function setupTerminal(io) {
 
     // ================== CLEANUP ==================
     socket.on("disconnect", async () => {
-      terminals.forEach((t) => t.kill());
-      try {
-        await container.stop();
-      } catch {}
+      terminals.forEach((t) => {
+        try { t.kill(); } catch {}
+      });
+      if (container) {
+        try { await container.stop(); } catch {}
+      }
     });
   });
 }
