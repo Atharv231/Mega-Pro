@@ -39,7 +39,30 @@ git clone https://github.com/Atharv231/Mega-Pro.git
 cd Mega-Pro
 ```
 
-### 2. Backend Setup
+### 2. Docker Setup (Required for Terminal & Code Execution)
+1. **Install Docker Desktop**:
+   - **Windows / macOS**: Download and install [Docker Desktop](https://www.docker.com/products/docker-desktop/), then launch it and wait until the Docker engine is running.
+   - **Linux**: Install Docker Engine (`sudo apt install docker.io`) and start the service (`sudo systemctl start docker`).
+
+2. **Build the IDE Docker Image** (from the project root):
+   ```bash
+   docker build -t online-ide-node:latest ./backend/docker/node
+   ```
+
+3. **Verify the Image**:
+   ```bash
+   docker images
+   ```
+   You should see `online-ide-node` with tag `latest` in the list.
+
+4. **How the Container Runs**:
+   - You do **not** need to start the container manually — when you run the backend and open the Workspace, `backend/services/dockerService.js` automatically creates and starts a sandboxed container from `online-ide-node:latest` with `/app` mounted.
+   - *(Optional)* To test the container manually:
+     ```bash
+     docker run -it --rm online-ide-node:latest bash
+     ```
+
+### 3. Backend Setup
 ```bash
 cd backend
 npm install
@@ -56,7 +79,7 @@ Start the backend server:
 npm run dev
 ```
 
-### 3. Frontend Setup
+### 4. Frontend Setup
 Open a new terminal:
 ```bash
 cd frontend/demo-dev
